@@ -7,6 +7,7 @@
 #define OUTPUT_PIN PIN_BUZZER  // or PIN_EXT_LED
 
 // Runs on every press and release (both edges)
+//ISR fxn
 void IRAM_ATTR onButtonChange() {
   // Button is active LOW: pressed = 0, so output = !button
   digitalWrite(OUTPUT_PIN, !digitalRead(PIN_BUTTON));
@@ -18,7 +19,11 @@ void setup() {
 
   // Set the starting state, then let the interrupt take over
   digitalWrite(OUTPUT_PIN, !digitalRead(PIN_BUTTON));
-  attachInterrupt(digitalPinToInterrupt(PIN_BUTTON), onButtonChange, CHANGE);
+  attachInterrupt(  //function to map resource ,event and isr function
+    digitalPinToInterrupt(PIN_BUTTON), //resource 
+    onButtonChange,  //isr function
+    CHANGE // event
+  );
 }
 
 void loop() {
