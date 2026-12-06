@@ -42,10 +42,16 @@ void setup() {
     Serial.begin(115200);
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
     delay(100);
+        Serial.setDebugOutput(true);  // route log_x() output to Serial
 
     bmpFound = bmp.begin(0x76) || bmp.begin(0x77);
     Serial.println(bmpFound ? "BMP280 found"
                             : "BMP280 not found on J8: showing the chip temperature instead");
+    if(!bmpFound){
+        log_e("Sensor not found");
+    }else{
+        log_i("found");
+    }
 
     if (!display.begin(SSD1306_SWITCHCAPVCC, I2C_ADDR_OLED)) {  // on-board OLED
         Serial.println(F("SSD1306 allocation failed"));
